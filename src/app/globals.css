@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   CRYPTOLENS — DARK THEME (Orange/Amber accent)
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* Core surfaces */
+  --bg-base:       #0A0A0A;
+  --bg-surface:    #111111;
+  --bg-card:       #151515;
+  --bg-card-hover: #1E1E1E;
+  --bg-elevated:   #222222;
+  --bg-input:      #141414;
+
+  /* Borders */
+  --border:        #242424;
+  --border-light:  #2E2E2E;
+  --border-focus:  #E8821A;
+
+  /* Brand accents — orange/amber */
+  --accent:        #E8821A;
+  --accent-2:      #F59D3F;
+  --accent-green:  #00C087;
+  --accent-red:    #F6465D;
+  --accent-purple: #9B6DFF;
+  --accent-amber:  #F59E0B;
+  --accent-cyan:   #06B6D4;
+
+  /* Text */
+  --text-primary:  #FFFFFF;
+  --text-secondary:#A0AEC0;
+  --text-muted:    #64748B;
+  --text-disabled: #374151;
+
+  /* Gradients */
+  --grad-accent: linear-gradient(135deg, #E8821A 0%, #F59D3F 100%);
+  --grad-green:  linear-gradient(135deg, #00C087 0%, #06B6D4 100%);
+  --grad-card:   linear-gradient(145deg, #151515 0%, #141414 100%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+/* ── SCROLLBAR ────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── CARD SYSTEM ──────────────────────────── */
+.cs-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-card:hover {
+  border-color: var(--border-light);
+}
+
+.cs-card-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+}
+
+.glass-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-light) !important;
+  box-shadow: 0 4px 32px rgba(232, 130, 26, 0.1) !important;
+}
+
+/* ── GLOW EFFECTS ─────────────────────────── */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(232, 130, 26, 0.35), 0 0 60px rgba(232, 130, 26, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(0, 192, 135, 0.35), 0 0 60px rgba(0, 192, 135, 0.1);
+}
+
+/* ── GRADIENT TEXT ────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #E8821A 0%, #F59D3F 50%, #FBC97A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, #00C087 0%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── TICKER ───────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-tape { animation: ticker 50s linear infinite; white-space: nowrap; }
+.ticker-tape:hover { animation-play-state: paused; }
+
+/* ── SHIMMER (dark mode) ──────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position:  800px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #151515 0%, #242424 50%, #151515 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.8s infinite linear;
+  border-radius: 8px;
+}
+
+/* ── TABLE ROWS ───────────────────────────── */
+.table-row-hover { transition: background 0.15s ease; }
+.table-row-hover:hover { background-color: rgba(232, 130, 26, 0.05) !important; }
+
+/* ── PRICE COLORS ─────────────────────────── */
+.text-positive { color: #00C087 !important; }
+.text-negative { color: #F6465D !important; }
+.bg-positive   { background-color: rgba(0, 192, 135, 0.12); }
+.bg-negative   { background-color: rgba(246, 70, 93, 0.12); }
+
+/* ── CARD HOVER ───────────────────────────── */
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-light) !important;
+  box-shadow: 0 8px 32px rgba(232, 130, 26, 0.12);
+}
+
+/* ── ACCENT PILL BUTTONS ──────────────────── */
+.pill-active {
+  background: rgba(232, 130, 26, 0.15);
+  color: #F59D3F;
+  border: 1px solid rgba(232, 130, 26, 0.35);
+  border-radius: 999px;
+}
+
+/* ── STAT BADGE ───────────────────────────── */
+.stat-up   { background: rgba(0,192,135,0.12); color: #00C087; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.stat-down { background: rgba(246,70,93,0.12);  color: #F6465D; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+
+/* ── GRID BACKGROUND ──────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(232, 130, 26, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 130, 26, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── SIDEBAR ACTIVE INDICATOR ─────────────── */
+.nav-active-dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(232, 130, 26, 0.6);
+}
+
+/* ── FOCUS RING ───────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── SELECTION ────────────────────────────── */
+::selection {
+  background: rgba(232, 130, 26, 0.25);
+  color: #fff;
+}
